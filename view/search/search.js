@@ -54,11 +54,17 @@ function sortSolutionsCustom() {
 			
 			return {
 				name,
-				found
+				found,
+				ingredient
 			}
 		} )
 		
 		const foundIngredientFraction = ingredients.reduce( (acc, cur) => acc + +(cur.found), 0 ) / ingredients.length
+		
+		//const ingredientsSorted = ingredients.toSorted( (a, b) => ingredientMap.get(a.name).count < ingredientMap.get(b.name).count )
+		//const ingredientList = Get( ".ingredientlist", solution )
+		//ingredientList.
+		//ingredients.forEach( (ingredient, i) => ingredient.ingredient.replaceWith( ingredientsSorted[i].ingredient ) )
 		
 		return {
 			solution,
@@ -72,6 +78,7 @@ function sortSolutionsCustom() {
 	//console.log( 
 		//solutions.map( solution => solution.ingredients.map( ing => ingredientMap.get(ing.name).count ) )
 	//)
+	
 	solutions.sort( (a, b) => Math.max( ...a.ingredients.map( ing => ingredientMap.get(ing.name).count ) ) < Math.max( ...b.ingredients.map( ing => ingredientMap.get(ing.name).count ) ) )
 		
 	solutions.sort( (a, b) => a.foundIngredientFraction < b.foundIngredientFraction )
@@ -1762,6 +1769,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 /*
+//downloadElements( "baseToPast.txt", "".split(","), 100, 20 )
 
 */
 
