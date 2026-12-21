@@ -7,6 +7,7 @@ var searchMethods = [fuzzySearch, containsSearch, startsWithSearch, endsWithSear
 var searchMethod = fuzzySearch
 var limit = 100
 var enableAddAll = false
+var skipOwnedElementsOnPaste = false
 
 // User elements
 var elementsByName = new Map()
@@ -1394,12 +1395,14 @@ function addSolutionsFrom2dText(text) {
 	.toLowerCase()
 	.split(/\r?\n/)
 	.map( line => ( line.match( /^\s*[a-zA-Z0-9 '-]+(?: \+ [a-zA-Z0-9 '-]+){1,3} = [a-zA-Z0-9 '-]+\s*$/ ) ? line.split(/=|\+/).reverse() : line.split(/\t|=|\+|,|;/) )
-		.map( elem => elem.replaceAll( /[^a-z0-9 \-']/g, "" ).trim() )
+		// add logic for handling ×2
+    .map( elem => elem.replaceAll( /[^a-z0-9 \-']/g, "" ).trim() )
     .filter( elem => elem !== "" )
 		.map( elem => elem === "twao" ? "two-word answers only" : elem )
 		.map( elem => ~getId(elem) ? getId(elem) : elem )
 	)
   .filter( solution => solution.length )
+  .filter( solution => skipOwnedElementsOnPaste ? ( elementsByName.get(getName(solution[0])) == null ) : true )
   
   if ( solutions.length ) {
     solutions.reverse().forEach( recipe => {
@@ -1414,7 +1417,7 @@ function addSolutionsFrom2dText(text) {
 
 window.addEventListener( "paste", event => {
 	const paste = event.clipboardData.getData("text")
-  if ( !document.activeElement.matches("input") || document.activeElement?.value === "paste" )
+  if ( !document.activeElement.matches("input") || document.activeElement?.value === "paste" || paste.match(/\n/) )
     addSolutionsFrom2dText(paste)
 } )
 
