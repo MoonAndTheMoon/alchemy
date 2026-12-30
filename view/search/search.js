@@ -1093,6 +1093,19 @@ function getNextMissingInteger() {
 }
 
 
+function getLastIntegers() {
+	const lastNumbers = []
+	for ( let i = 0; i <= 10000; i++ ) {
+		const j = i - 1
+		if ( elementsByName.get(""+i) == null && elementsByName.get(""+j) != null ) {
+			lastNumbers.push(""+j)
+		}
+	}
+	
+	return lastNumbers
+}
+
+
 function downloadReconstructedMerges() {
   const reconstructedMerges = []
 
